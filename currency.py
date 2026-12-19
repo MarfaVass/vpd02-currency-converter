@@ -13,10 +13,6 @@ import requests
 # Валюты, курсы которых показываем для любой базовой валюты
 FAVORITE_CURRENCIES = ["RUB", "EUR", "GBP"]
 
-# Файл кэша лежит рядом со скриптом
-CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                          "currency_rate.json")
-
 # Срок жизни кэша: 24 часа (сервис сам обновляет курсы раз в сутки)
 CACHE_TTL = 24 * 60 * 60
 
@@ -49,7 +45,7 @@ def get_currency_rates(base: str) -> dict:
     return data
 
 
-def save_to_file(data: dict, path: str = CACHE_PATH):
+def save_to_file(data: dict, path: str = "currency_rate.json"):
     """Сохранить ответ API в JSON-файл (кэш)."""
     try:
         with open(path, "w", encoding="utf-8") as file:
@@ -59,7 +55,7 @@ def save_to_file(data: dict, path: str = CACHE_PATH):
         print(f"Не удалось сохранить файл: {error}")
 
 
-def read_from_file(path: str = CACHE_PATH) -> dict:
+def read_from_file(path: str = "currency_rate.json") -> dict:
     """Прочитать кэш из JSON-файла."""
     try:
         with open(path, "r", encoding="utf-8") as file:
@@ -69,7 +65,7 @@ def read_from_file(path: str = CACHE_PATH) -> dict:
         return {}
 
 
-def is_cache_fresh(path: str = CACHE_PATH,
+def is_cache_fresh(path: str = "currency_rate.json",
                    max_age: int = CACHE_TTL) -> bool:
     """Свеж ли кэш: файл существует и моложе max_age секунд (24 ч)."""
     if not os.path.exists(path):
