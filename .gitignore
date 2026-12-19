@@ -1,3 +1,7 @@
 __pycache__/
 venv/
 currency_rate.json
+history.jsonl
+deposits.json
+deposits_history.jsonl
+plots/
